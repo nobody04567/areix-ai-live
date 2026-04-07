@@ -505,12 +505,10 @@ function confirmAdd(fid){
 function handlePhoto(fid,inp){
   const floor=state.floors.find(f=>f.id===fid);
   const files=Array.from(inp.files); let done=0;
-  const mockGps = ['12.9716°N, 77.59°E','12.9721°N, 77.53°E','12.9699°N, 77.55°E'];
   files.forEach(file=>{
     const r=new FileReader();
     r.onload=e=>{
-      const gps = mockGps[Math.floor(Math.random()*mockGps.length)];
-      floor.photos.push({id:uid(),data:e.target.result,name:file.name,gps});
+      floor.photos.push({id:uid(),data:e.target.result,name:file.name,gps:null});
       done++; if(done===files.length){saveState();renderAll();activeFloorId=fid;toast(files.length+' photo(s) added ✓');}
     }; r.readAsDataURL(file);
   });
@@ -603,7 +601,6 @@ function renderFloors(){
           <div class="card-hdr">
             <div class="card-title">Site Photos</div>
             <div style="display:flex;gap:8px">
-              <button class="mini-btn" style="color:var(--amber);border-color:var(--amber)" onclick="simulateAI(${f.id})">✨ Analyze with AI</button>
               <label class="mini-btn blue" for="pi-${f.id}" style="cursor:pointer">+ Add Photos</label>
             </div>
             <input type="file" class="photo-input" id="pi-${f.id}" accept="image/*" multiple onchange="handlePhoto(${f.id},this)">

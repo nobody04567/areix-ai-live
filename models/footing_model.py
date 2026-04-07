@@ -1,5 +1,4 @@
 from pydantic import BaseModel, Field
-import math
 
 class FootingInput(BaseModel):
     number_of_footings: int = Field(gt=0)
