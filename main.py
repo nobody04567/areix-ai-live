@@ -96,8 +96,6 @@ def root():
 
 @app.get("/app")
 def app_page(request: Request):
-    if not get_user_from_request(request) and supabase:
-        return RedirectResponse(url="/login")
     return FileResponse(os.path.join(BASE_DIR, "index.html"))
 
 @app.get("/login")
@@ -138,17 +136,7 @@ def auth_logout(response: Response):
 
 @app.get("/api/auth/me")
 def get_current_user(request: Request):
-    token = request.cookies.get("access_token")
-    if not token:
-        raise HTTPException(status_code=401, detail="No access token")
-    if supabase:
-        try:
-            res = supabase.auth.get_user(token)
-            if res and res.user:
-                return {"email": res.user.email, "id": res.user.id}
-        except Exception:
-            raise HTTPException(status_code=401, detail="Invalid token")
-    return {"email": "Demo User"}
+    return {"email": "Demo User", "id": "demo-123"}
 
 # ── 🧠 CORTEX ─────────────────────────────────────────────────────────────
 @app.post("/cortex/query", response_model=CortexResponse)

@@ -41,8 +41,6 @@
   .cta-row{display:flex;gap:16px;justify-content:center}
   .cta-main{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;border-radius:12px;padding:16px 32px;font-size:16px;font-weight:700;transition:all .2s;box-shadow:0 8px 24px rgba(92,110,245,.4)}
   .cta-main:hover{background:#4a5ce0;transform:translateY(-2px)}
-  .cta-sec{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--text);text-decoration:none;border:2px solid var(--border);border-radius:12px;padding:14px 32px;font-size:16px;font-weight:700;transition:all .2s}
-  .cta-sec:hover{border-color:var(--accent2);color:var(--accent2)}
   
   /* Feature Cards */
   .features{padding:40px 20px 80px;max-width:1000px;margin:0 auto}
@@ -96,7 +94,6 @@
     <div class="logo-text">Ariex<span>AI</span></div>
   </a>
   <nav>
-    <a href="/login" class="btn-login">Login</a>
     <a href="/app" class="btn-primary">Go to Dashboard</a>
   </nav>
 </header>
@@ -107,7 +104,6 @@
   <p>AriexAI is your AI-powered construction operating system. Generate BOQs, track sites, and analyze drawings — all in one unified platform designed for engineers.</p>
   <div class="cta-row">
     <a href="/app" class="cta-main">Start Building For Free &rarr;</a>
-    <a href="/app" class="cta-sec">Talk to Sales</a>
   </div>
 </div>
 
@@ -135,25 +131,16 @@
   </div>
 </div>
 
-<div class="features">
-  <div class="suggestion-grid">
-    <div class="suggestion-card theme-blue">
-      <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
-      <div class="card-title">BOQ & Estimation</div>
-      <div class="card-subtitle">Accurate quantity takeoff and cost estimation in seconds based on Indian Standards.</div>
-    </div>
-    <div class="suggestion-card theme-green">
-      <div class="card-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><polyline points="2 22 22 22"/></svg></div>
-      <div class="card-title">Site Intelligence</div>
-      <div class="card-subtitle">Track project progress, manage labor forces, and generate automatic daily progress reports.</div>
-    </div>
-    <div class="suggestion-card theme-purple">
-      <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
-      <div class="card-title">Drawing AI</div>
-      <div class="card-subtitle">Upload structural drawings directly and get fully AI-powered quantity extractions instantly.</div>
-    </div>
-  </div>
-</div>
+<!-- Legal Footer -->
+<footer style="text-align: center; padding: 24px; color: var(--text2); font-size: 14px; border-top: 1px solid var(--border); margin-top: auto;">
+  <p>&copy; 2026 Ariex OS. All Rights Reserved. Proprietary software — Not for reproduction or distribution.</p>
+</footer>
+
+<!-- IPR Protection Script -->
+<script>
+  // Disable right-click
+  document.addEventListener('contextmenu', event => event.preventDefault());
+</script>
 
 </body>
 </html>
